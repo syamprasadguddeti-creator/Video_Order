@@ -1,0 +1,75 @@
+VIDEO_ORDER_MAP	SERVICE_ID	Integer	FALSE	SERVICE.SERVICE_ID	Service Id foreign Key from Service table	SERVICE.SERVICE_ID	SERVICE_ID inserted earlier in the SERVICE TABLE	INSERT INTO data_order_map (service_id, order_id, status, circuit_id, action, sup_action, sla, service_iosc, system_flag, tsp, maint_iosc, connector_type, router_usoc, adapter_usoc, hightouch_usoc, fulfilment_kit, mainline_ind, iosc_value, ctid,
+ isp_circuit_id, static_dynm_ind, emc_cc_name, suspend_flag, restore_flag, suspend_type, restore_type, suspend_reason, ip_address, num_ips, override_reason, ipv6_address, slip_flag, clec_id, cust_lob, data_sub_type, nb_suspend_type, nwg_key, msisdn,
+ prepaid_ind, PSAN, reservation_id, SKIP_RESERVATION_ID) VALUES (:service_id, :order_id, :status, :circuit_id, :action, :sup_action, :sla INDICATOR:sla_ind, :service_iosc, :system_flag INDICATOR:system_flag_ind, :tsp INDICATOR:tsp_ind, :maint_iosc
+ INDICATOR:maint_iosc_ind, :connector_type INDICATOR:connector_type_ind, :router_usoc INDICATOR:router_usoc_ind, :adapter_usoc INDICATOR:adapter_usoc_ind, :hightouch_usoc INDICATOR:hightouch_usoc_ind, :fulfilment_kit INDICATOR:fulfilment_kit_ind, :mainline_ind,
+ :iosc_value, :ctid, :isp_circuit_id INDICATOR:isp_circuit_id_ind, :static_dynm_ind, :emc_cc_name INDICATOR:emc_cc_name_ind, :suspend_flag INDICATOR:suspend_flag_ind, :restore_flag INDICATOR:restore_flag_ind, :suspend_type INDICATOR:suspend_type_ind,
+ :restore_type INDICATOR:restore_type_ind, :suspend_reason INDICATOR:suspend_reason_ind, :ip_address INDICATOR:ip_address_ind, :num_ips INDICATOR:num_ips_ind, :override_reason INDICATOR:override_reason_ind, :ipv6_address INDICATOR:ipv6_address_ind, :slip_flag
+ INDICATOR:slip_flag_ind, :clec_id INDICATOR:clec_id_ind, :cust_lob INDICATOR:cust_lob_ind, :data_sub_type INDICATOR:data_sub_type_ind, :nb_suspend_type INDICATOR:nb_suspend_type_ind, :nwg_key INDICATOR:nwg_key_ind, :msisdn INDICATOR:msisdn_ind, :prepaid_ind
+ INDICATOR:prepaid_ind_ind, :PSAN INDICATOR:PSAN_ind, :reservation_id INDICATOR:reservation_id_ind, :SKIP_RESERVATION_ID INDICATOR:SKIP_RESERVATION_ID_ind)	
+	ORDER_ID	Integer	FALSE	ORDER.ORDER_ID	Order Id Foreign Key from order table	ORDER.ORDER_ID	ORDER_ID inserted in order_table		
+	STATUS	Integer	FALSE		Circuit Status Pending/ Inservice	        CircuitIssueStatus
+                0;PENDING; PENDING;     Pending
+                1;OVERRIDDEN; OVERRIDDEN; Overridden
+                2;CURRENT; CURRENT; In Effect
+                3;CANCELLED; CANCELLED; Cancelled
+                4;PENDING_CANCEL; PENDING CANCEL;       Pending Cancel
+                5;REUSE_HOLD; REUSE_HOLD; Hold for Re-Use by FCR
+                6;UNKNOWN; UNKNOWN; Unknown
+	2		
+	CIRCUIT_ID	String	FALSE		Circuit Id of the Service from XML		COLUMN K		
+	ACTION	Integer	FALSE		Line Action needed on the service and order mapping  e.g add , modify, delete	 IvappEnum.ActionIndicator
+                0; ADD; ADD; ADD
+                1; MODIFY; MODIFY; MODIFY
+                2; DELETE; DELETE; DELETE
+                3; QUERY; QUERY; QUERY
+	0		
+	SUP_ACTION	Integer	FALSE			    SuppType
+        0;Cancel;            Cancel;                Cancel
+        1;Pending;            Pending;                Pending
+        2;A;                        ADD;                Add
+        3;M;                    MODIFY;                Modify
+        4;W;                    WITHDRAW;                Withdraw
+        5;Complete;                    Complete;        Complete        	select * from ivapp.data_order_map where service_iosc in(select iosc_id from ivappcmn.data_uosc where iosc_code='FWODG')		
+	SLA	String	TRUE				NULL		
+	SERVICE_IOSC	Integer	FALSE		Service speed iosc value		1. Check row 5
+2. Get IOSC record
+3. Use IOSC ID		
+	SYSTEM_FLAG	Integer	TRUE		GSAM indicator		NULL		
+	TSP	String	TRUE				NULL		
+	MAINT_IOSC	String	TRUE		Speed iosc used for the data service		NULL		
+	CONNECTOR_TYPE	Integer	TRUE				NULL		
+	ROUTER_USOC	Integer	TRUE				NULL		
+	ADAPTER_USOC	Integer	TRUE				NULL		
+	HIGHTOUCH_USOC	Integer	TRUE				NULL		
+	FULFILMENT_KIT	String	TRUE				NULL		
+	MAINLINE_IND	Integer	FALSE				-1		
+	IOSC_VALUE	String	FALSE				Service IOSC Value		
+	CTID	String	FALSE		Circuit Id of the Service 		COLUMN AI		
+	ISP_CIRCUIT_ID	String	TRUE				NULL		
+	STATIC_DYNM_IND	Integer	FALSE		Static or Dynamic data		COLUMN AJ		
+	EMC_CC_NAME	String	TRUE				NULL		
+	SUSPEND_FLAG	Integer	TRUE		Suspend Order		NULL		
+	RESTORE_FLAG	Integer	TRUE		Restore Order		NULL		
+	SUSPEND_TYPE	Integer	TRUE		Suspend Type - Billing ,Vacation , TOS		NULL		
+	RESTORE_TYPE	Integer	TRUE		Suspend Type - Billing ,Vacation , TOS		NULL		
+	SUSPEND_REASON	String	TRUE		Reason for suspend 		NULL		
+	IP_ADDRESS	String	TRUE		IP address for static data		NULL		
+	NUM_IPS	Integer	TRUE		No of IP associated for static data		NULL		
+	OVERRIDE_REASON	Integer	TRUE		IPv6 address		NULL		
+	IPV6_ADDRESS	String	TRUE				NULL		
+	SLIP_FLAG	Integer	TRUE		FTTI or Fios	NewGlobalEnum.DataSubType
+
+                1;FIOS; FIOS; FIOS
+                2;FTTI; FTTI; FTTI
+        3;LCI; LCI; LCI
+	NULL		
+	CLEC_ID	String	TRUE		Billing MSISDN		NULL		
+	CUST_LOB	String	TRUE				NULL		
+	DATA_SUB_TYPE	Integer	TRUE				NULL		
+	NB_SUSPEND_TYPE	Integer	TRUE				NULL		
+	NWG_KEY	String	TRUE				NULL		
+	MSISDN	String	TRUE				NULL		
+	PREPAID_IND	Integer	TRUE		Prepaid data indicator		NULL		
+	PSAN	String	TRUE				NULL		
+	RESERVATION_ID	String	TRUE				NULL		
+	SKIP_RESERVATION_ID	Integer	TRUE				NULL		

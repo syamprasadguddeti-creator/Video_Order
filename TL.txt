@@ -1,0 +1,112 @@
+-- VIDEO_ORDER_MAP Insert Script
+-- Generated based on table structure and transformation logic
+
+INSERT INTO VIDEO_ORDER_MAP (
+    ORDER_ID,
+    SERVICE_ID,
+    STATUS,
+    CIRCUIT_ID,
+    ACTION,
+    SUP_ACTION,
+    SERVICE_IOSC,
+    SYSTEM_FLAG,
+    MAINT_IOSC,
+    CTID,
+    MAINLINE_IND,
+    ANA_DIG_IND,
+    RESTORE_FLAG,
+    SUSPEND_FLAG,
+    SUSPEND_REASON,
+    EMC_CC_NAME,
+    IPPV_ENABLED,
+    VOD_ENABLED,
+    VIP_CODE,
+    HOA_SUSP_RES,
+    VPP_FLAG,
+    MB_WIFI_ENABLED,
+    PREPAID_IND,
+    TSP,
+    PSAN,
+    NB_SUSPEND_TYPE
+) VALUES (
+    :order_id,                              -- ORDER_ID (NOT NULL) - from ORDER.ORDER_ID
+    :service_id,                            -- SERVICE_ID (NOT NULL) - from SERVICE.SERVICE_ID
+    :status,                                -- STATUS (NOT NULL) - Default: 2 (CURRENT)
+    :circuit_id,                            -- CIRCUIT_ID (NOT NULL) - from XML Column K
+    :action,                                -- ACTION (NOT NULL) - Default: 0 (ADD)
+    :sup_action,                            -- SUP_ACTION (NOT NULL)
+    :service_iosc,                          -- SERVICE_IOSC (NOT NULL) - Service speed iosc ID
+    :system_flag INDICATOR:system_flag_ind, -- SYSTEM_FLAG (NULL) - GSAM indicator
+    :maint_iosc INDICATOR:maint_iosc_ind,   -- MAINT_IOSC (NULL) - Speed iosc for data service
+    :ctid,                                  -- CTID (NOT NULL) - from Column AI
+    :mainline_ind,                          -- MAINLINE_IND (NOT NULL) - Default: -1
+    :ana_dig_ind INDICATOR:ana_dig_ind_ind, -- ANA_DIG_IND (NULL)
+    :restore_flag INDICATOR:restore_flag_ind, -- RESTORE_FLAG (NULL)
+    :suspend_flag INDICATOR:suspend_flag_ind, -- SUSPEND_FLAG (NULL)
+    :suspend_reason INDICATOR:suspend_reason_ind, -- SUSPEND_REASON (NULL)
+    :emc_cc_name INDICATOR:emc_cc_name_ind, -- EMC_CC_NAME (NULL)
+    :ippv_enabled INDICATOR:ippv_enabled_ind, -- IPPV_ENABLED (NULL)
+    :vod_enabled INDICATOR:vod_enabled_ind, -- VOD_ENABLED (NULL)
+    :vip_code INDICATOR:vip_code_ind,       -- VIP_CODE (NULL)
+    :hoa_susp_res INDICATOR:hoa_susp_res_ind, -- HOA_SUSP_RES (NULL)
+    :vpp_flag INDICATOR:vpp_flag_ind,       -- VPP_FLAG (NULL)
+    :mb_wifi_enabled INDICATOR:mb_wifi_enabled_ind, -- MB_WIFI_ENABLED (NULL)
+    :prepaid_ind INDICATOR:prepaid_ind_ind, -- PREPAID_IND (NULL)
+    :tsp INDICATOR:tsp_ind,                 -- TSP (NULL)
+    :psan INDICATOR:psan_ind,               -- PSAN (NULL)
+    :nb_suspend_type INDICATOR:nb_suspend_type_ind -- NB_SUSPEND_TYPE (NULL)
+);
+
+/*
+TRANSFORMATION NOTES:
+=====================
+
+1. MANDATORY FIELDS (NOT NULL):
+   - ORDER_ID: Foreign key from ORDER.ORDER_ID (inserted in order_table)
+   - SERVICE_ID: Foreign key from SERVICE.SERVICE_ID (inserted earlier in SERVICE TABLE)
+   - STATUS: Default value = 2 (CURRENT/In Effect)
+   - CIRCUIT_ID: From XML Column K
+   - ACTION: Default value = 0 (ADD)
+   - SUP_ACTION: Supplement action type
+   - SERVICE_IOSC: Service speed iosc ID (lookup from IOSC records)
+   - CTID: Circuit ID from Column AI
+   - MAINLINE_IND: Default value = -1
+
+2. OPTIONAL FIELDS (NULLABLE):
+   - All other fields have INDICATOR to handle NULL values in Pro*C
+
+3. ENUMERATIONS:
+   - STATUS: 0=PENDING, 1=OVERRIDDEN, 2=CURRENT, 3=CANCELLED, 4=PENDING_CANCEL, 5=REUSE_HOLD, 6=UNKNOWN
+   - ACTION: 0=ADD, 1=MODIFY, 2=DELETE, 3=QUERY
+   - SUP_ACTION: 0=Cancel, 1=Pending, 2=ADD, 3=MODIFY, 4=WITHDRAW, 5=Complete
+
+4. DATA SOURCES:
+   - SERVICE_ID: From SERVICE table (inserted earlier)
+   - ORDER_ID: From ORDER table (inserted earlier)
+   - CIRCUIT_ID: From XML Column K
+   - CTID: From XML Column AI
+   - SERVICE_IOSC: Lookup from ivappcmn.data_uosc table based on iosc_code
+
+5. FIELD MAPPING NOTES:
+   - Note: The table.tsv references DATA_ORDER_MAP columns but this is for VIDEO_ORDER_MAP
+   - Some columns in tsv (STATIC_DYNM_IND, IP_ADDRESS, etc.) don't exist in VIDEO_ORDER_MAP table
+   - VIDEO_ORDER_MAP has additional columns: ANA_DIG_IND, IPPV_ENABLED, VOD_ENABLED, VIP_CODE, 
+     HOA_SUSP_RES, VPP_FLAG, MB_WIFI_ENABLED not present in the tsv file
+
+VERIFICATION ISSUES:
+===================
+The table.tsv file appears to contain transformation logic for DATA_ORDER_MAP table,
+not VIDEO_ORDER_MAP table. The column structures are different:
+
+TSV columns not in VIDEO_ORDER_MAP:
+- SLA, CONNECTOR_TYPE, ROUTER_USOC, ADAPTER_USOC, HIGHTOUCH_USOC, FULFILMENT_KIT
+- IOSC_VALUE, ISP_CIRCUIT_ID, STATIC_DYNM_IND, SUSPEND_TYPE, RESTORE_TYPE
+- IP_ADDRESS, NUM_IPS, OVERRIDE_REASON, IPV6_ADDRESS, SLIP_FLAG, CLEC_ID
+- CUST_LOB, DATA_SUB_TYPE, NWG_KEY, MSISDN, RESERVATION_ID, SKIP_RESERVATION_ID
+
+VIDEO_ORDER_MAP columns not in TSV:
+- ANA_DIG_IND, IPPV_ENABLED, VOD_ENABLED, VIP_CODE, HOA_SUSP_RES
+- VPP_FLAG, MB_WIFI_ENABLED
+
+Please verify that table.tsv is the correct transformation logic file for VIDEO_ORDER_MAP.
+*/

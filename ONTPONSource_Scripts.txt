@@ -1,0 +1,65 @@
+select * from migration.raw_ontponsourcevideo9;  --11/VAXA/110376/   /VZMD  650346
+select * from migration.raw_ontponsourcevideo8;  --11/VAXA/110376/   /VZMD
+select * from ivapp.splitter where splitter_id=7697;  --wc=764
+select * from ivapp.wire_center where wc_id=764;  --444484   444484
+select * from ivapp.splitter_port where splitter_id=7697 and inout_port_type=2 and tp_status=2;  
+--splitter_port=32,splittername=H1068D
+select * from ivapp.drop_terminal where wc_id=764 and Terminal_number='FDT-1473';  --
+
+select * from ivapp.equipment where tid='KINGMDAM2089';  --wc_id=52965
+select * from ivapp.wire_center where wc_id=52965;  --Display_name=410592,Code=KINGMDAM
+
+select a.wc_id, a.* from ivapp.address a left join ivapp.pon_circuit p
+on a.address_id=p.address_id where a.wc_id=52965 and
+p.address_id is null;
+
+--DT-100048
+select * from ivapp.drop_terminal where terminal_number='DT-100048';--432513
+select * from IVAPP.DROP_TERMINAL_PORT where terminal_id in (432513) ;
+
+select * from ivapp.splitter where name='H0012H';--324771;
+select * from ivapp.splitter_port where splitter_id=324771;
+
+select * from ivapp.FIBER_DIST_HUB_T where name='H0012';--253639
+select * from ivapp.DIST_HUB_PORT where fiber_dist_hub_id=253639;
+
+select * from ivapp.circuit_t where circuit_name='11/VAXA/110376/   /VZMD';
+
+select * from migration.source
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+--wc=764,terminal_id=50186, --Terminal_number=FDT-1473,Terminal_name=FDT-1473
+select * from ivapp.drop_terminal_port where terminal_id=50186 and status=2;
+--port_num=(Terminal_port=12) ,tp_id=3541385
+--CARD_MODEL=G-211G-A,Manufacturer=ALCATEL-7342,PONTYPE=GPON
+select * from ivapp.address where wc_id=764 and address_id=175865; and address_id=827151;   --address_id=175865 (Street_num Street_type State)
+--Address =5300 BOWLEYS LN 
+select * from  ivapp.equipment_t where wc_id=764 and equipment_id=57291; --status=3 ,address=locatio_id  57291
+--OLTTID=BLTMMDFRAB1
+select * from ivapp.equipment_spec_t;  --ALTL  ,345
+
+select * from ivapp.FIBER_DIST_HUB_T where wc_id=764 and name='HUBSOWC';  --H0012
+select * from ivapp.DIST_HUB_PORT where fiber_dist_hub_id=6302 and tp_status=2;
+
+--Hub_por=29
+
+select * from ivapp.address where address_id=820054;
+
